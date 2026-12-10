@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaShop — zamonaviy onlayn do'kon</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo" data-nav="home">Nova<span>Shop</span></a>
+
+      <nav class="nav" id="nav">
+        <button class="nav__link is-active" data-nav="home">Bosh sahifa</button>
+        <button class="nav__link" data-nav="catalog">Katalog</button>
+        <button class="nav__link" data-nav="favorites">
+          Sevimlilar <span class="badge" id="favCount">0</span>
+        </button>
+      </nav>
+
+      <div class="header__actions">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="search" placeholder="Mahsulot qidirish..." autocomplete="off">
+        </label>
+        <button class="cart-btn" id="cartBtn" data-nav="cart">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-btn__label">Savat</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main">
+
+    <!-- BOSH SAHIFA -->
+    <section class="page is-active" id="page-home">
+      <div class="hero">
+        <div class="hero__text">
+          <span class="pill">✨ Yangi kolleksiya 2026</span>
+          <h1>Kundalik hayotingiz uchun <em>chiroyli</em> buyumlar</h1>
+          <p>Sifatli mahsulotlar, tez yetkazib berish va qulay narxlar. Bitta bosishda savatga qo'shing va buyurtma bering.</p>
+          <div class="hero__actions">
+            <button class="btn btn--primary" data-nav="catalog">Katalogga o'tish</button>
+            <button class="btn btn--ghost" data-nav="favorites">Sevimlilarni ko'rish</button>
+          </div>
+          <div class="hero__stats">
+            <div><strong>15</strong><span>mahsulot</span></div>
+            <div><strong>1 kun</strong><span>yetkazish</span></div>
+            <div><strong>4.9★</strong><span>reyting</span></div>
+          </div>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="hero__blob"></div>
+          <div class="hero__card hero__card--1">🎧</div>
+          <div class="hero__card hero__card--2">⌚</div>
+          <div class="hero__card hero__card--3">👟</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Mashhur mahsulotlar</h2>
+        <button class="link" data-nav="catalog">Barchasini ko'rish →</button>
+      </div>
+      <div class="grid" id="popularGrid"></div>
+
+      <div class="features">
+        <div class="feature"><span>🚚</span><div><strong>Tez yetkazish</strong><p>Toshkentda 24 soat ichida.</p></div></div>
+        <div class="feature"><span>💳</span><div><strong>Xavfsiz to'lov</strong><p>Naqd yoki karta bilan.</p></div></div>
+        <div class="feature"><span>↩️</span><div><strong>Oson almashtirish</strong><p>7 kun ichida qaytarish.</p></div></div>
+      </div>
+    </section>
+
+    <!-- KATALOG -->
+    <section class="page" id="page-catalog">
+      <div class="section-head">
+        <h2>Katalog</h2>
+        <span class="muted" id="resultCount"></span>
+      </div>
+
+      <div class="catalog">
+        <aside class="filters">
+          <div class="filters__block">
+            <h3>Kategoriya</h3>
+            <div class="chips" id="categoryChips"></div>
+          </div>
+          <div class="filters__block">
+            <h3>Narx chegarasi</h3>
+            <p class="filters__value">0 – <b id="priceLabel">3 500 000</b> so'm</p>
+            <input type="range" id="priceRange" min="100000" max="3500000" step="50000" value="3500000">
+          </div>
+          <div class="filters__block">
+            <h3>Saralash</h3>
+            <select id="sortSelect">
+              <option value="popular">Mashhurligi bo'yicha</option>
+              <option value="cheap">Avval arzon</option>
+              <option value="expensive">Avval qimmat</option>
+              <option value="rating">Reyting bo'yicha</option>
+            </select>
+          </div>
+          <button class="btn btn--ghost btn--sm filters__reset" id="resetFilters">Filtrlarni tozalash</button>
+        </aside>
+
+        <div>
+          <div class="grid" id="catalogGrid"></div>
+          <div class="empty" id="catalogEmpty" hidden>
+            <span>🔍</span>
+            <h3>Hech narsa topilmadi</h3>
+            <p>Qidiruv so'zini yoki filtrlarni o'zgartirib ko'ring.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEVIMLILAR -->
+    <section class="page" id="page-favorites">
+      <div class="section-head">
+        <h2>Sevimlilar</h2>
+        <span class="muted" id="favInfo"></span>
+      </div>
+      <div class="grid" id="favGrid"></div>
+      <div class="empty" id="favEmpty" hidden>
+        <span>💜</span>
+        <h3>Sevimlilar bo'sh</h3>
+        <p>Mahsulotdagi yurakcha tugmasini bosing.</p>
+        <button class="btn btn--primary" data-nav="catalog">Katalogga o'tish</button>
+      </div>
+    </section>
+
+    <!-- SAVAT -->
+    <section class="page" id="page-cart">
+      <div class="section-head"><h2>Savat</h2></div>
+      <div class="cart-layout" id="cartLayout">
+        <div class="cart-list" id="cartItems"></div>
+        <aside class="summary">
+          <h3>Buyurtma</h3>
+          <div class="summary__row"><span>Mahsulotlar</span><span id="sumItems">0</span></div>
+          <div class="summary__row"><span>Yetkazish</span><span id="sumDelivery">20 000 so'm</span></div>
+          <div class="summary__row summary__row--total"><span>Jami</span><span id="sumTotal">0 so'm</span></div>
+          <button class="btn btn--primary btn--full" id="toCheckout">Buyurtma berish</button>
+          <button class="btn btn--ghost btn--full" id="clearCart">Savatni bo'shatish</button>
+        </aside>
+      </div>
+      <div class="empty" id="cartEmpty" hidden>
+        <span>🛒</span>
+        <h3>Savat bo'sh</h3>
+        <p>Savatga mahsulot qo'shing va bu yerda ko'rinadi.</p>
+        <button class="btn btn--primary" data-nav="catalog">Katalogga o'tish</button>
+      </div>
+    </section>
+
+    <!-- BUYURTMA -->
+    <section class="page" id="page-checkout">
+      <div class="section-head"><h2>Buyurtmani rasmiylashtirish</h2></div>
+
+      <div class="checkout" id="checkoutBody">
+        <form class="form card-box" id="orderForm" novalidate>
+          <label class="field">
+            <span>Ism va familiya</span>
+            <input type="text" name="name" id="fName" placeholder="Ali Valiyev">
+            <small class="field__error"></small>
+          </label>
+          <label class="field">
+            <span>Telefon raqam</span>
+            <input type="tel" name="phone" id="fPhone" placeholder="+998 90 123 45 67">
+            <small class="field__error"></small>
+          </label>
+          <label class="field">
+            <span>Manzil</span>
+            <input type="text" name="address" id="fAddress" placeholder="Toshkent, Chilonzor, 5-uy">
+            <small class="field__error"></small>
+          </label>
+          <label class="field">
+            <span>Izoh (majburiy emas)</span>
+            <textarea name="note" id="fNote" rows="2" placeholder="Masalan: 18:00 dan keyin qo'ng'iroq qiling"></textarea>
+          </label>
+          <div class="field">
+            <span>To'lov usuli</span>
+            <div class="radio-row">
+              <label class="radio"><input type="radio" name="pay" value="Naqd" checked> Naqd pul</label>
+              <label class="radio"><input type="radio" name="pay" value="Karta"> Karta</label>
+            </div>
+          </div>
+          <button class="btn btn--primary btn--full" type="submit">Buyurtmani tasdiqlash</button>
+        </form>
+
+        <aside class="summary">
+          <h3>Sizning buyurtmangiz</h3>
+          <div id="checkoutList"></div>
+          <div class="summary__row"><span>Mahsulotlar</span><span id="coItems">0</span></div>
+          <div class="summary__row"><span>Yetkazish</span><span id="coDelivery">20 000 so'm</span></div>
+          <div class="summary__row summary__row--total"><span>Jami</span><span id="coTotal">0 so'm</span></div>
+        </aside>
+      </div>
+
+      <div class="success card-box" id="orderSuccess" hidden>
+        <span class="success__icon">✅</span>
+        <h3>Buyurtma qabul qilindi!</h3>
+        <p>Buyurtma raqami: <b id="orderNumber"></b></p>
+        <p class="muted" id="orderInfo"></p>
+        <button class="btn btn--primary" data-nav="catalog">Xaridni davom ettirish</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 NovaShop — o'quv loyihasi</span>
+      <span>Toshkent, O'zbekiston</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
